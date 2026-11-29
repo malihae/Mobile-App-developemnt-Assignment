@@ -1,7 +1,31 @@
-# Assignment 2 — React Native Sign Up & Login App
+ASIGNMENT 2 PROOFS :
+
+
+<img width="645" height="1312" alt="02-login" src="https://github.com/user-attachments/assets/cfdcf8c6-0df0-4078-9962-cb8b6e76f94b" /># Assignment 2 — React Native Sign Up & Login App
+![Uploading 02-login.png<img width="645" height="1312" alt="01-signup" src="https://github.com/user-attachments/assets/e8467bb9-5988-4958-acc4-ca1f2199344b" />
+
+<img width="867" height="1156" alt="structure-proof" src="https://github.com/user-attachments/assets/ec74f0f8-da7a-455f-b969-8acdffa168a7" />
+<img width="720" height="1600" alt="emulator-proof" src="https://github.com/user-attachments/assets/2074d811-267b-45cb-a1f0-c02fc43af876" />
 
 A React Native (Expo) app with **two screens only**: Sign Up and Login. Screen
 switching is done with **conditional rendering** — there is no navigation library.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## How to run
 
