@@ -1,49 +1,64 @@
-# BusyProMax - React Native Setup
+# Assignment 2 — React Native Sign Up & Login App
 
-**Course:** Mobile Application Development (Assignment 1)
-**University:** University of Management and Technology (UMT), Lahore
-**Student:** Maliha
-**Instructor:** M. Shahbaz Ali
+A React Native (Expo) app with **two screens only**: Sign Up and Login. Screen
+switching is done with **conditional rendering** — there is no navigation library.
 
-## Overview
-
-This repository contains a React Native project created with the React Native CLI and run on the Android Emulator, along with screenshots as proof of a successful setup.
-
-## Proof of Setup
-
-| File | Description |
-|------|-------------|
-| `emulator-proof.png` | App running on the Android Emulator (default React Native welcome screen) |
-| `structure-proof.png` | Project file structure visible in VS Code |
-
-### Emulator
-![Emulator proof](emulator-proof.png)
-
-### Project Structure
-![Structure proof](structure-proof.png)
-
-## How the Project Was Created
-
-```bash
-npx @react-native-community/cli init BusyProMax
-cd BusyProMax
-code .
-npx react-native run-android
-```
-
-## Environment
-
-- Node.js (LTS)
-- JDK 17
-- Android Studio with an Android Virtual Device (AVD)
-- VS Code
-- React Native (CLI, TypeScript template)
-
-## Run Locally
+## How to run
 
 ```bash
 npm install
-npx react-native start
-# in a second terminal
-npx react-native run-android
+npx expo start
+```
+
+Then press `a` for an Android emulator, `i` for the iOS simulator, or scan the QR
+code with the Expo Go app on a phone.
+
+## Project structure
+
+```
+App.js                        # screen state + users array (useState) + auth logic
+src/theme.js                  # colors, spacing, radius tokens
+src/components/
+  AppInput.js                 # reusable input: label, placeholder, secure, icons
+  PrimaryButton.js            # reusable filled button (Register / Log In)
+  SocialButton.js             # reusable outlined button (Google / Facebook)
+  FooterPrompt.js             # reusable "Already have an account? Login" prompt
+  OrDivider.js                # reusable "Or" divider
+  icons.js                    # eye / calendar / arrow / logo icons (core Views only)
+src/screens/
+  SignUpScreen.js             # Screen 1
+  LoginScreen.js              # Screen 2
+```
+
+## How each requirement is met
+
+| Requirement | Where |
+| --- | --- |
+| App opens on the Sign Up screen | `App.js` — `useState('signup')` |
+| Screen switching without React Navigation | `App.js` — `screen === 'signup' ? <SignUpScreen/> : <LoginScreen/>` |
+| Reusable inputs / buttons | `src/components/AppInput.js`, `PrimaryButton.js`, `SocialButton.js` |
+| Differences handled with props | `label`, `placeholder`, `secure`, `keyboardType`, `leftSlot`, `rightIcon`, `maxLength` |
+| Save user data in an array of objects | `App.js` — `users` state, each object has `fullName`, `email`, `password`, `dateOfBirth`, `phone` |
+| Multiple users supported | `setUsers(prev => [...prev, user])` |
+| Show Login automatically after signup | `handleRegister` sets the screen to `login` |
+| Login matches stored email + password | `handleLogin` uses `Array.find` on `users` |
+| Success alert | `Alert.alert('User login successfully')` |
+| Failure alert | `Alert.alert('User not found')` |
+| No React Navigation / Redux / Context / UI libraries | Only core `react`, `react-native` and `expo-status-bar` are used |
+
+## Notes
+
+- Users live in memory (as the assignment requires); restarting the app clears the array.
+- `Full Name`, `Email` and `Password` are required. `Birth of date` and `Phone Number`
+  are optional extras shown in the reference design.
+- The back arrow on the Sign Up screen and the footer links switch between the two screens.
+- `Forgot Password`, Google and Facebook buttons are pressable and show an informational
+  alert because only email/password login is part of this assignment.
+
+## Submitting to GitHub
+
+```bash
+git add .
+git commit -m "Completed Assignment 2: Added Sign Up and Login screens"
+git push origin main
 ```
